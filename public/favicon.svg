@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="wmBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE047" />
+      <stop offset="55%" stop-color="#FFD000" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <!-- 现代高仿外卖 App 亮黄圆角底 -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#wmBg)" />
+  <!-- 顶部柔和反光高光 -->
+  <path d="M18 4 H46 C53 4 58 9 58 16 V24 C45 29 19 29 6 24 V16 C6 9 11 4 18 4 Z" fill="url(#gloss)" />
+  <!-- 精致内描边 -->
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.5" />
+  <!-- 居中醒目「退」字（高对比深炭黑，16x16 小标签依然极清晰） -->
+  <text
+    x="31"
+    y="45"
+    text-anchor="middle"
+    font-family="'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', sans-serif"
+    font-size="34"
+    font-weight="900"
+    fill="#18181B"
+  >退</text>
+  <!-- 右上角俏皮红点角标（拟真 App 未读退款通知感） -->
+  <circle cx="51" cy="13" r="8.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="2.5" />
+  <text
+    x="51"
+    y="16.5"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="10.5"
+    font-weight="900"
+    fill="#FFFFFF"
+  >¥</text>
+</svg>

@@ -1,0 +1,516 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100dvh;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"],
+  .select-text {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+}
+
+/* 现代精致外卖 App 卡片与按钮层次（彻底告别粗黑框套娃） */
+.app-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+
+.night-mode .app-card {
+  background: #1c1f26;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* 暗黑模式语义补全（防止切深夜后子区块出现刺眼白块/灰字对比度不足） */
+.night-mode .app-subsurface {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+}
+
+.night-mode .app-heading {
+  color: #f8fafc;
+}
+
+.night-mode .app-body {
+  color: #cbd5e1;
+}
+
+/* 外卖 App 标志性品牌亮黄头图渐隐带 */
+.waimai-hero-band {
+  background: linear-gradient(180deg, #ffd000 0%, #ffe266 56%, #f5f6f8 100%);
+}
+
+.night-mode .waimai-hero-band {
+  background: linear-gradient(180deg, #1d2433 0%, #161b26 65%, #111318 100%);
+}
+
+/* 等宽数字混排（价格与倒计时不抖动） */
+.tabular-nums-strict {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 第 5 关白天真实暖光太阳（无翘角，区分黑夜假贴纸） */
+.real-sun-orb {
+  background: radial-gradient(circle at 38% 38%, #fffef0 0%, #ffe047 38%, #ffb300 72%, rgba(255, 179, 0, 0) 100%);
+  box-shadow: 0 0 28px 10px rgba(255, 208, 0, 0.7), 0 0 56px 20px rgba(255, 230, 128, 0.45);
+}
+
+@keyframes sun-flare {
+  0%, 100% { transform: scale(1); opacity: 0.96; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+.animate-sun-flare {
+  animation: sun-flare 2.8s ease-in-out infinite;
+}
+
+/* 轻微成功抖动 / 震屏反馈 */
+@keyframes micro-bump {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-3px); }
+  70% { transform: translateY(1px); }
+}
+
+.animate-micro-bump {
+  animation: micro-bump 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==================== 关卡锁定小演出动画（Cutscene Keyframes） ==================== */
+/* 肥嘟嘟从天而降一屁股猛砸落地 */
+@keyframes slam-from-sky {
+  0% {
+    opacity: 0;
+    transform: translateY(-190px) scale(0.88, 1.16);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(6px) scale(1.24, 0.74);
+  }
+  78% {
+    transform: translateY(-10px) scale(0.93, 1.07);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+/* 牛来从右侧高速滑步冲进画面中央急停挡镜头 */
+@keyframes slide-ambush-right {
+  0% {
+    opacity: 0;
+    transform: translateX(175px) skewX(-10deg) scale(0.94);
+  }
+  65% {
+    opacity: 1;
+    transform: translateX(-10px) skewX(6deg) scale(1.03);
+  }
+  84% {
+    transform: translateX(4px) skewX(-2deg) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) skewX(0deg) scale(1);
+  }
+}
+
+/* 流氓月卡弹窗突然猛砸盖屏 */
+@keyframes popup-slam {
+  0% {
+    opacity: 0;
+    transform: translateY(-90px) scale(1.12);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(5px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 牛来重重盖章砸字进判定书 */
+@keyframes stamp-drop {
+  0% {
+    opacity: 0;
+    transform: scale(2.4) rotate(-14deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.92) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* 第 5 关相机快门咔嚓闪白 */
+@keyframes camera-flash {
+  0% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+/* 第 1 关 +1% 碎片从进度条飞落到奶蛙嘴边 */
+@keyframes percent-drop {
+  0% {
+    opacity: 1;
+    transform: translate(78px, -110px) scale(1.15) rotate(12deg);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-18px, -8px) scale(0.95) rotate(-14deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-30px, 8px) scale(0.35) rotate(-25deg);
+  }
+}
+
+.animate-slam-from-sky {
+  transform-origin: center bottom;
+  animation: slam-from-sky 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-ambush-right {
+  transform-origin: center bottom;
+  animation: slide-ambush-right 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-popup-slam {
+  animation: popup-slam 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-stamp-drop {
+  display: inline-block;
+  animation: stamp-drop 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-camera-flash {
+  animation: camera-flash 0.5s ease-out forwards;
+}
+
+.animate-percent-drop {
+  animation: percent-drop 0.58s cubic-bezier(0.4, 0, 0.85, 0.6) forwards;
+}
+
+/* ==================== 唯一真实碎屏 & 差异化演出动效 ==================== */
+@keyframes screen-quake {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  10% { transform: translate3d(-9px, -6px, 0) rotate(-1.3deg); }
+  22% { transform: translate3d(9px, 7px, 0) rotate(1.2deg); }
+  36% { transform: translate3d(-7px, 5px, 0) rotate(-0.9deg); }
+  50% { transform: translate3d(6px, -4px, 0) rotate(0.7deg); }
+  66% { transform: translate3d(-3px, 3px, 0) rotate(-0.4deg); }
+  82% { transform: translate3d(2px, -1px, 0) rotate(0deg); }
+}
+
+/* 贴脸撞碎玻璃后定格停留再缓缓滑落，留足反应时间看全发生了什么 */
+@keyframes face-smash-slow {
+  0% {
+    opacity: 0;
+    transform: scale(0.32) translateY(90px) rotate(-10deg);
+  }
+  14% {
+    opacity: 1;
+    transform: scale(1.22, 0.85) translateY(-6px) rotate(3deg);
+  }
+  22% {
+    transform: scale(0.98, 1.03) translateY(0px) rotate(-1deg);
+  }
+  78% {
+    opacity: 1;
+    transform: scale(1.02, 0.99) translateY(14px) rotate(1deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.95) translateY(120px) rotate(5deg);
+  }
+}
+
+/* 真实钢化膜碎屏裂纹：瞬间炸裂 -> 充分清晰停留 -> 柔和淡出 */
+@keyframes crack-linger {
+  0% { opacity: 0; transform: scale(0.88); }
+  8% { opacity: 1; transform: scale(1.015); }
+  14% { opacity: 1; transform: scale(1); }
+  84% { opacity: 0.96; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+@keyframes speedlines-spin {
+  0% { transform: rotate(0deg) scale(1.1); opacity: 0.78; }
+  82% { opacity: 0.58; }
+  100% { transform: rotate(22deg) scale(1.22); opacity: 0; }
+}
+
+/* 横冲直撞：高速冲入 -> 屏幕正中清晰停留 1.5s 让玩家看清反应 -> 疾驰冲出 */
+@keyframes charge-across {
+  0% {
+    opacity: 0;
+    transform: translateX(220px) skewX(-16deg) scale(0.92);
+  }
+  16% {
+    opacity: 1;
+    transform: translateX(-6px) skewX(6deg) scale(1.08);
+  }
+  24% {
+    transform: translateX(0px) skewX(0deg) scale(1.04);
+  }
+  48% {
+    transform: translateX(-3px) rotate(-1.5deg) scale(1.06);
+  }
+  74% {
+    opacity: 1;
+    transform: translateX(3px) rotate(1deg) scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-240px) skewX(-12deg) scale(0.9);
+  }
+}
+
+@keyframes glitch-flicker {
+  0%, 100% { opacity: 1; transform: translate(0, 0); }
+  20% { opacity: 0.9; transform: translate(-3px, 2px); }
+  40% { opacity: 0.96; transform: translate(3px, -2px); }
+  60% { opacity: 0.88; transform: translate(-2px, -1px); }
+  80% { opacity: 0.97; transform: translate(2px, 2px); }
+}
+
+.animate-screen-quake {
+  animation: screen-quake 0.56s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-face-smash {
+  animation: face-smash-slow 2.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-charge-across {
+  animation: charge-across 2.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-crack-pop {
+  animation: crack-linger 2.68s ease-out forwards;
+}
+
+.animate-glitch-flicker {
+  animation: glitch-flicker 0.45s steps(2, end) 4;
+}
+
+.crash-speedlines {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 224, 71, 0.22) 0deg 5deg,
+    transparent 5deg 14deg
+  );
+  animation: speedlines-spin 2.45s ease-out forwards;
+}
+
+/* 真实修图/广告主图被抠空时的透明棋盘格底纹 */
+.checkerboard-empty {
+  background-color: #f1f5f9;
+  background-image:
+    linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
+    linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
+    linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+}
+
+.app-btn-primary {
+  background: linear-gradient(180deg, #ffd426 0%, #ffc300 100%);
+  color: #1f2329;
+  box-shadow: 0 6px 16px rgba(255, 195, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.app-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+}
+
+.app-btn-primary:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.app-btn-green {
+  background: linear-gradient(180deg, #10d16d 0%, #07c160 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(7, 193, 96, 0.28);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease;
+}
+
+.app-btn-green:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+/* 可交互/可抠道具专属柔和光晕呼吸（level-design 单一提示色原则） */
+@keyframes interact-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 159, 28, 0.38), 0 6px 14px rgba(15, 23, 42, 0.08);
+    transform: translateY(0);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 159, 28, 0), 0 10px 20px rgba(255, 159, 28, 0.2);
+    transform: translateY(-2px);
+  }
+}
+
+.interact-glow {
+  animation: interact-pulse 2.2s ease-in-out infinite;
+}
+
+/* 角色静态差分弹性切换与待机微动效 */
+@keyframes mascot-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.022, 0.985); }
+}
+
+@keyframes sprite-pop {
+  0% { transform: scale(0.9, 1.08); }
+  45% { transform: scale(1.08, 0.93); }
+  75% { transform: scale(0.97, 1.02); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes mascot-jiggle {
+  0% { transform: scale(1, 1); }
+  25% { transform: scale(1.15, 0.85); }
+  55% { transform: scale(0.92, 1.1); }
+  80% { transform: scale(1.04, 0.97); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes talk-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes trash-wobble {
+  0%, 100% { transform: rotate(0deg) scale(1.06); }
+  25% { transform: rotate(-6deg) scale(1.08); }
+  75% { transform: rotate(6deg) scale(1.08); }
+}
+
+/* 漫画情绪符号动画 */
+@keyframes emote-pop {
+  0% { opacity: 0; transform: scale(0.3) translateY(8px); }
+  65% { opacity: 1; transform: scale(1.16) translateY(-3px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes emote-sweat {
+  0% { opacity: 0; transform: translateY(-6px) scale(0.8); }
+  25% { opacity: 1; transform: translateY(0) scale(1); }
+  85% { opacity: 1; transform: translateY(7px) scale(0.96); }
+  100% { opacity: 0; transform: translateY(11px) scale(0.85); }
+}
+
+@keyframes emote-pulse-anger {
+  0%, 100% { transform: scale(1) rotate(-6deg); }
+  50% { transform: scale(1.18) rotate(4deg); }
+}
+
+@keyframes emote-float-up {
+  0% { opacity: 0; transform: translateY(6px) scale(0.75); }
+  30% { opacity: 1; transform: translateY(-2px) scale(1.05); }
+  100% { opacity: 0.95; transform: translateY(-10px) scale(1); }
+}
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes receipt-slide {
+  0% { opacity: 0; transform: translateY(-24px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes comic-ken-burns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.06); }
+}
+
+@keyframes comic-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  18% { transform: translate3d(-5px, -2px, 0) rotate(-0.5deg); }
+  36% { transform: translate3d(5px, 2px, 0) rotate(0.5deg); }
+  54% { transform: translate3d(-3px, 1px, 0); }
+  72% { transform: translate3d(3px, -1px, 0); }
+}
+
+@keyframes ball-wobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-16deg); }
+  55% { transform: rotate(14deg); }
+  80% { transform: rotate(-7deg); }
+}
+
+.animate-breathe { transform-origin: center bottom; animation: mascot-breathe 2.8s ease-in-out infinite; }
+.animate-sprite-pop { transform-origin: center bottom; animation: sprite-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+.animate-jiggle { transform-origin: center bottom; animation: mascot-jiggle 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+.animate-talk-bob { animation: talk-bob 0.35s ease-in-out 2; }
+.animate-trash-wobble { animation: trash-wobble 0.45s ease-in-out infinite; }
+.animate-emote-pop { animation: emote-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-emote-sweat { animation: emote-sweat 1.5s ease-in-out infinite; }
+.animate-emote-anger { animation: emote-pulse-anger 0.55s ease-in-out infinite; }
+.animate-emote-float { animation: emote-float-up 1.2s ease-out both; }
+.animate-pop-in { animation: pop-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-receipt { animation: receipt-slide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-ken-burns { animation: comic-ken-burns 6.5s ease-out forwards; }
+.animate-comic-shake { animation: comic-shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+.animate-ball-wobble { animation: ball-wobble 0.65s ease-in-out; }
+
+/* 热敏小票锯齿底边 */
+.receipt-edge-bottom {
+  background: linear-gradient(-45deg, transparent 7px, #fffdf9 0) 0 0,
+              linear-gradient(45deg, transparent 7px, #fffdf9 0) 0 0;
+  background-repeat: repeat-x;
+  background-size: 14px 14px;
+}
+
+/* 宝可梦经典蓝光放射线舞台 */
+.whos-that-bg {
+  background: repeating-conic-gradient(from 0deg, #1d4ed8 0deg 15deg, #2563eb 15deg 30deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-breathe,
+  .interact-glow,
+  .animate-emote-sweat,
+  .animate-emote-anger {
+    animation: none !important;
+  }
+}
