@@ -218,9 +218,9 @@ export async function generateSharePosterDataUrl(input: SharePosterInput): Promi
   ctx.stroke();
 
   const [frogImg, rooImg, cowImg] = await Promise.all([
-    loadImage(isAdopt ? './assets/frog_laugh.png' : './assets/frog_eat.png'),
-    loadImage(isAdopt ? './assets/roo_happy.png' : './assets/roo_shock.png'),
-    loadImage(isAdopt ? './assets/cow_idle.png' : './assets/cow_shock.png'),
+    loadImage(isAdopt ? './assets/frog_laugh.webp' : './assets/frog_eat.webp'),
+    loadImage(isAdopt ? './assets/roo_happy.webp' : './assets/roo_shock.webp'),
+    loadImage(isAdopt ? './assets/cow_idle.webp' : './assets/cow_shock.webp'),
   ]);
 
   const drawMascotSlot = (

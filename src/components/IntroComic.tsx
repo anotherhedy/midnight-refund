@@ -19,7 +19,7 @@ interface ComicPanel {
 
 const PANELS: ComicPanel[] = [
   {
-    img: './assets/comic1.jpg',
+    img: './assets/comic1.webp',
     timeTag: '23:55 · 深夜摸鱼结束',
     sfx: '咕噜噜…',
     sfxPos: 'top-3 right-3',
@@ -28,7 +28,7 @@ const PANELS: ComicPanel[] = [
     soundType: 'pop',
   },
   {
-    img: './assets/comic2.jpg',
+    img: './assets/comic2.webp',
     timeTag: '23:59 · 门铃响了',
     sfx: '叮咚！目移 →',
     sfxPos: 'top-3 right-3',
@@ -37,7 +37,7 @@ const PANELS: ComicPanel[] = [
     soundType: 'toggle',
   },
   {
-    img: './assets/comic3.jpg',
+    img: './assets/comic3.webp',
     timeTag: '00:00 · 拆袋瞬间',
     sfx: '嗝——！！',
     sfxPos: 'top-3 left-3',
@@ -47,7 +47,7 @@ const PANELS: ComicPanel[] = [
     soundType: 'chomp',
   },
   {
-    img: './assets/comic4.jpg',
+    img: './assets/comic4.webp',
     timeTag: '00:01 · 退钱战争打响',
     sfx: '休想退款！！',
     sfxPos: 'top-3 right-3',

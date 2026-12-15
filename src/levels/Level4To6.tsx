@@ -178,7 +178,7 @@ export const Level4: React.FC<LevelCommonProps> = ({
                     <div className="absolute inset-1 rounded-full bg-amber-300/65 blur-md animate-sun-flare pointer-events-none" />
                     {hasDaySunAsset ? (
                       <img
-                        src="./assets/prop_sun_day.png"
+                        src="./assets/prop_sun_day.webp"
                         alt="照片中的太阳"
                         draggable={false}
                         onError={() => setHasDaySunAsset(false)}
@@ -1095,7 +1095,7 @@ export const Level6: React.FC<Level6Props> = ({
             <div className="px-3.5 pt-3.5 pb-2 flex items-center justify-between gap-2 z-20">
               <div className="flex items-center gap-2 px-2 py-1 rounded-full bg-black/45 border border-white/10">
                 <div className="w-7 h-7 rounded-full bg-amber-300 overflow-hidden flex items-center justify-center shrink-0 ring-1 ring-rose-500">
-                  <img src="./assets/frog_laugh.png" alt="" className="w-6 h-6 object-contain" draggable={false} />
+                  <img src="./assets/frog_laugh.webp" alt="" className="w-6 h-6 object-contain" draggable={false} />
                 </div>
                 <div className="leading-tight pr-1">
                   <div className="text-[11px] font-extrabold text-white">牛来严选官方直播间</div>

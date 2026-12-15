@@ -60,12 +60,12 @@ export const Level4Slider: React.FC<LevelCommonProps> = ({
   onTriggerCrash,
 }) => {
   const clipId = useId().replace(/:/g, '');
-  const bbqSceneSrc = './assets/photo_bbq_real.jpg';
+  const bbqSceneSrc = './assets/photo_bbq_real.webp';
 
   const scenes = [
     { name: '深夜炭火烧烤实景', img: bbqSceneSrc },
-    { name: '深夜下单点餐现场', img: './assets/comic1.jpg' },
-    { name: '门口外卖送达实景', img: './assets/comic2.jpg' },
+    { name: '深夜下单点餐现场', img: './assets/comic1.webp' },
+    { name: '门口外卖送达实景', img: './assets/comic2.webp' },
   ];
 
   const [sceneIdx, setSceneIdx] = useState(0);
@@ -604,8 +604,8 @@ export const Level6Erase: React.FC<LevelCommonProps> = ({
   onCutsceneChange,
   onTriggerCrash,
 }) => {
-  const emptyBoxSrc = './assets/photo_empty_box.jpg';
-  const fakeBbqSrc = './assets/photo_bbq_real.jpg';
+  const emptyBoxSrc = './assets/photo_empty_box.webp';
+  const fakeBbqSrc = './assets/photo_bbq_real.webp';
 
   const [tool, setTool] = useState<PhotoTool>('original');
   const [phase, setPhase] = useState<ErasePhase>('poster');

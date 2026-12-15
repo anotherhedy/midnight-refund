@@ -40,7 +40,7 @@ export const CrashFX: React.FC<CrashFXProps> = ({ event }) => {
     return (
       <div
         key={event.id}
-        className="absolute inset-0 z-50 overflow-hidden pointer-events-auto flex flex-col items-center justify-center p-6 select-none bg-[#0B3B8C]/92 backdrop-blur-[2px] text-white"
+        className="absolute inset-0 z-50 overflow-hidden pointer-events-auto flex flex-col items-center justify-center p-6 select-none bg-[#0B3B8C]/95 text-white"
         aria-live="polite"
       >
         <div className="w-full max-w-[320px] space-y-4 animate-glitch-flicker text-left font-mono">
@@ -68,7 +68,7 @@ export const CrashFX: React.FC<CrashFXProps> = ({ event }) => {
       aria-live="polite"
     >
       {/* 暗化背景层（碎屏时更通透，方便看清玻璃裂纹细节） */}
-      <div className={`absolute inset-0 ${isCrack ? 'bg-slate-950/18' : 'bg-slate-950/28 backdrop-blur-[1px]'}`} />
+      <div className={`absolute inset-0 ${isCrack ? 'bg-slate-950/18' : 'bg-slate-950/32'}`} />
 
       {/* 冲锋速度线（仅 charge 模式或无碎屏庆祝） */}
       {!isCrack && <div className="absolute -inset-16 crash-speedlines pointer-events-none" />}

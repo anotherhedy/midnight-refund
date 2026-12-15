@@ -16,18 +16,18 @@ interface MascotProps {
 
 function resolveSpriteSrc(id: MascotId, mood: MascotMood): string {
   if (id === 'frog') {
-    if (mood === 'eat') return './assets/frog_eat.png';
-    if (mood === 'laugh' || mood === 'happy') return './assets/frog_laugh.png';
-    return './assets/frog_idle.png';
+    if (mood === 'eat') return './assets/frog_eat.webp';
+    if (mood === 'laugh' || mood === 'happy') return './assets/frog_laugh.webp';
+    return './assets/frog_idle.webp';
   }
   if (id === 'roo') {
-    if (mood === 'happy' || mood === 'laugh') return './assets/roo_happy.png';
-    if (mood === 'shock') return './assets/roo_shock.png';
-    return './assets/roo_sit.png';
+    if (mood === 'happy' || mood === 'laugh') return './assets/roo_happy.webp';
+    if (mood === 'shock') return './assets/roo_shock.webp';
+    return './assets/roo_sit.webp';
   }
   // cow
-  if (mood === 'shock') return './assets/cow_shock.png';
-  return './assets/cow_idle.png';
+  if (mood === 'shock') return './assets/cow_shock.webp';
+  return './assets/cow_idle.webp';
 }
 
 const MASCOT_ALT: Record<MascotId, string> = {
@@ -215,16 +215,22 @@ export const Mascot: React.FC<MascotProps> = ({
         onPoke && !silhouette ? 'cursor-pointer' : ''
       } ${className}`}
     >
+      {!silhouette && (
+        <div
+          aria-hidden="true"
+          className="absolute bottom-[5%] left-1/2 -translate-x-1/2 w-[56%] h-[9%] rounded-full bg-slate-900/12 pointer-events-none"
+        />
+      )}
       <img
         src={src}
         alt={MASCOT_ALT[id]}
         draggable={false}
-        style={{
-          filter: silhouette
-            ? 'brightness(0) contrast(1.25)'
-            : 'drop-shadow(0 8px 14px rgba(15, 23, 42, 0.16))',
-        }}
-        className={`w-full h-full object-contain pointer-events-none select-none ${animClass}`}
+        style={
+          silhouette
+            ? { filter: 'brightness(0) contrast(1.25)' }
+            : undefined
+        }
+        className={`relative w-full h-full object-contain pointer-events-none select-none will-change-transform ${animClass}`}
       />
 
       {/* 奶蛙肚子上的 1% 徽章 */}
@@ -254,11 +260,11 @@ export const Mascot: React.FC<MascotProps> = ({
 };
 
 const PROP_IMG: Record<PropId, string> = {
-  peach: './assets/prop_peach.png',
-  trash: './assets/prop_trash.png',
-  star: './assets/prop_star.png',
-  clock: './assets/prop_clock.png',
-  sun_sticker: './assets/prop_sun_sticker.png',
+  peach: './assets/prop_peach.webp',
+  trash: './assets/prop_trash.webp',
+  star: './assets/prop_star.webp',
+  clock: './assets/prop_clock.webp',
+  sun_sticker: './assets/prop_sun_sticker.webp',
 };
 
 const PROP_ALT: Record<PropId, string> = {
@@ -282,7 +288,6 @@ export const PropIcon: React.FC<{
     style={{
       width: size,
       height: size,
-      filter: 'drop-shadow(0 5px 8px rgba(15, 23, 42, 0.16))',
     }}
     className={`object-contain pointer-events-none select-none shrink-0 ${className}`}
   />

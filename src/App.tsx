@@ -21,6 +21,7 @@ import { PrankWorkshop } from './components/PrankWorkshop';
 import { PrankChallenge } from './components/PrankChallenge';
 import { getPrankFromUrl } from './utils/shareCodec';
 import { sound } from './utils/sound';
+import { startAssetPreload } from './utils/preload';
 import {
   Volume2,
   VolumeX,
@@ -162,6 +163,11 @@ export const App: React.FC = () => {
       setCutsceneLocked(false);
       crashTimerRef.current = null;
     }, dur);
+  }, []);
+
+  // 首屏挂载后按空闲分批预加载后续漫画与关卡 WebP 图片
+  useEffect(() => {
+    startAssetPreload();
   }, []);
 
   // 自动保存本地进度
